@@ -139,6 +139,143 @@
 
     .nav a:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
 
+    .nav a.nav-top3 {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    .nav a.nav-top3:hover {
+      background: #c73e12;
+      border-color: #c73e12;
+    }
+
+    /* TOP 3 destaque */
+    .top3-section {
+      max-width: 980px;
+      margin: 0 auto 2.25rem;
+      padding: 0 1.5rem;
+      scroll-margin-top: 1rem;
+    }
+
+    .top3-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .top3-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .top3-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .top3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .top3-grid { grid-template-columns: 1fr; }
+    }
+
+    .top3-card {
+      background: var(--surface);
+      border: 2px solid var(--orange);
+      border-radius: 18px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 28px rgba(233, 78, 27, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top3-card::before {
+      content: "TOP 3";
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.35rem 0.75rem;
+      border-bottom-left-radius: 10px;
+    }
+
+    .top3-card .product-name {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    .top3-card.busca .product-name { color: #1d4ed8; }
+    .top3-card.cubo .product-name { color: var(--orange); }
+    .top3-card.tag .product-name { color: #6b1b4d; }
+
+    .top3-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 0.75rem;
+      padding-right: 2.5rem;
+    }
+
+    .top3-card .summary {
+      font-size: 0.84rem;
+      color: var(--muted);
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+
+    .top3-card .quote {
+      font-size: 0.82rem;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--navy-soft);
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .top3-card .more {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--orange);
+      text-decoration: none;
+    }
+
+    .top3-card .more:hover { text-decoration: underline; }
+
+    .insight.insight-pick {
+      border-left: 4px solid var(--orange);
+      background: linear-gradient(90deg, rgba(255, 227, 214, 0.35) 0%, transparent 55%);
+    }
+
+    .pick-badge {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--orange);
+      color: #fff;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+
     .container { padding: 0 1.5rem 3.5rem; }
 
     .product-block {
@@ -333,11 +470,51 @@
   </div>
 
   <nav class="nav">
+    <a href="#top3" class="nav-top3">TOP 3</a>
     <a href="#busca">DataBusca</a>
     <a href="#cubo">DataCubo</a>
     <a href="#tag">DataTag</a>
     <a href="#resumo">Resumo</a>
   </nav>
+
+  <section class="top3-section" id="top3">
+    <div class="top3-header">
+      <h2>TOP 3 — Propostas em destaque</h2>
+      <p>As três oportunidades prioritárias para apresentar a operadoras de mídia externa.</p>
+    </div>
+    <div class="top3-grid">
+      <article class="top3-card busca">
+        <div class="product-name">DataBusca</div>
+        <h3>Provar que o painel faz sentido quando o cliente vai renovar</h3>
+        <p class="summary">
+          Na renovação, o anunciante quer saber se o painel alcança quem realmente compra.
+          O DataBusca compara perfil dos compradores com a região dos painéis — dado concreto para manter o contrato.
+        </p>
+        <p class="quote">"Renove com dado, não com achismo — mostre que seus painéis ficam onde seu cliente mora e compra."</p>
+        <a class="more" href="#top-busca">Ver detalhes →</a>
+      </article>
+      <article class="top3-card cubo">
+        <div class="product-name">DataCuboBI</div>
+        <h3>Mapa de oportunidades: regiões sem anunciante do ramo certo</h3>
+        <p class="summary">
+          A operadora para de só esperar ligação. O Cubo cruza perfil da região com tipo de empresa
+          e mostra onde falta anunciante de luxo, auto, saúde — oportunidade de venda proativa.
+        </p>
+        <p class="quote">"Pare de só esperar ligação — o DataCubo mostra onde falta anunciante certo no seu mapa."</p>
+        <a class="more" href="#top-cubo">Ver detalhes →</a>
+      </article>
+      <article class="top3-card tag">
+        <div class="product-name">DataTag</div>
+        <h3>Operadora vira parceira que revende inteligência para agências</h3>
+        <p class="summary">
+          Além do aluguel do painel, a operadora oferece DataTag às agências: personas, públicos e integração
+          com Google/Meta. Receita mensal recorrente e relacionamento mais forte.
+        </p>
+        <p class="quote">"Ganhe mais que aluguel de painel — vire a plataforma de dados que a agência usa todo mês."</p>
+        <a class="more" href="#top-tag">Ver detalhes →</a>
+      </article>
+    </div>
+  </section>
 
   <main class="container">
 
@@ -396,11 +573,11 @@
         </div>
       </article>
 
-      <article class="insight">
+      <article class="insight insight-pick" id="top-busca">
         <div class="insight-header">
           <div class="rank r2">2</div>
           <div class="insight-title-wrap">
-            <div class="insight-title">Provar que o painel faz sentido quando o cliente vai renovar</div>
+            <div class="insight-title">Provar que o painel faz sentido quando o cliente vai renovar<span class="pick-badge">TOP 3</span></div>
             <span class="relevance med">Muito útil · evita perder cliente</span>
           </div>
         </div>
@@ -408,7 +585,7 @@
           <div class="cell problem">
             <h4>O problema</h4>
             <p>
-              Na hora de renovar, o varejista pergunta: "Por que continuar nesses painéis?".
+              Na hora de renovar, o anunciante pergunta: "Por que continuar nesses painéis?".
               A operadora fala de fluxo de pessoas e impressões — mas o cliente quer saber se
               aquele anúncio chega perto de <strong>quem realmente compra</strong> nele.
             </p>
@@ -544,11 +721,11 @@
         </div>
       </article>
 
-      <article class="insight">
+      <article class="insight insight-pick" id="top-cubo">
         <div class="insight-header">
           <div class="rank r2">2</div>
           <div class="insight-title-wrap">
-            <div class="insight-title">Mapa de oportunidades: regiões sem anunciante do ramo certo</div>
+            <div class="insight-title">Mapa de oportunidades: regiões sem anunciante do ramo certo<span class="pick-badge">TOP 3</span></div>
             <span class="relevance med">Muito útil · vendas proativas</span>
           </div>
         </div>
@@ -644,11 +821,11 @@
         <p>Na prática para a operadora: nova forma de ganhar dinheiro com agência + provar se a campanha externa funcionou no site do cliente.</p>
       </div>
 
-      <article class="insight">
+      <article class="insight insight-pick" id="top-tag">
         <div class="insight-header">
           <div class="rank r1">1</div>
           <div class="insight-title-wrap">
-            <div class="insight-title">Operadora vira parceira que revende inteligência para agências</div>
+            <div class="insight-title">Operadora vira parceira que revende inteligência para agências<span class="pick-badge">TOP 3</span></div>
             <span class="relevance high">Mais relevante · receita mensal nova</span>
           </div>
         </div>
@@ -788,12 +965,12 @@
 
     <!-- RESUMO -->
     <section class="compare" id="resumo">
-      <h2>Resumo — a melhor ideia de cada produto</h2>
+      <h2>Resumo — TOP 3 em destaque</h2>
       <table>
         <thead>
           <tr>
             <th>Produto</th>
-            <th>Ideia principal</th>
+            <th>Proposta TOP 3</th>
             <th>O que melhora</th>
             <th>Quem paga</th>
           </tr>
@@ -801,14 +978,14 @@
         <tbody>
           <tr>
             <td><strong>DataBusca</strong></td>
-            <td>Achar quem anunciar perto de cada painel</td>
-            <td>Painéis vazios ocupados / mais vendas</td>
+            <td>Provar que o painel faz sentido na renovação</td>
+            <td>Retenção de anunciante / contrato renovado</td>
             <td>Operadora (comercial) ou incluído na proposta ao cliente</td>
           </tr>
           <tr>
             <td><strong>DataCubo</strong></td>
-            <td>Cobrar preço certo por região</td>
-            <td>Preço do espaço / margem por painel</td>
+            <td>Mapa de oportunidades por região</td>
+            <td>Vendas proativas / novos anunciantes</td>
             <td>Operadora (precificação e planejamento)</td>
           </tr>
           <tr>
@@ -821,9 +998,9 @@
       </table>
       <p class="compare-note">
         <strong>Como os três se complementam:</strong>
-        o DataCubo mostra <em>onde</em> vale e <em>quanto cobrar</em> →
-        o DataBusca acha <em>quem</em> vender e ajuda a <em>renovar</em> contrato →
-        o DataTag ganha dinheiro com agência e <em>mede</em> se a campanha ajudou no site.
+        o DataCubo mostra <em>onde</em> falta oportunidade →
+        o DataBusca prova <em>por que renovar</em> e enriquece o argumento →
+        o DataTag transforma a operadora em <em>parceira de dados</em> das agências.
         São três papéis diferentes — não a mesma história repetida três vezes.
       </p>
     </section>
