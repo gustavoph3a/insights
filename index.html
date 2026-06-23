@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PH3A × Mídia Externa — Insights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0e1a33;
+      --navy-soft: #2b3658;
+      --orange: #e94e1b;
+      --cream: #f0eadc;
+      --cream-bg: #fbf8f1;
+      --surface: #ffffff;
+      --muted: #6a6f7b;
+      --border: #dadee5;
+      --gold: #b45309;
+      --gold-bg: #fffbeb;
+      --silver: #475569;
+      --silver-bg: #f1f5f9;
+      --bronze: #78716c;
+      --bronze-bg: #fafaf9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Poppins", system-ui, sans-serif;
+      background: var(--cream-bg);
+      color: var(--navy);
+      line-height: 1.65;
+    }
+
+    .hero {
+      background: var(--navy);
+      color: #fff;
+      padding: 2.75rem 1.5rem 3.5rem;
+      border-bottom: 4px solid var(--orange);
+    }
+
+    .hero-inner, .container { max-width: 980px; margin: 0 auto; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+      color: #ffb899;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.5vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero > .hero-inner > p {
+      color: rgba(255,255,255,0.82);
+      max-width: 720px;
+      font-size: 0.98rem;
+    }
+
+    .glossary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      margin: -1.75rem 1.5rem 1.75rem;
+      max-width: 980px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 6px 24px rgba(14,26,51,0.07);
+    }
+
+    .glossary h2 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+      margin-bottom: 0.6rem;
+    }
+
+    .glossary p { font-size: 0.88rem; color: var(--muted); }
+
+    .glossary strong { color: var(--navy); }
+
+    .method {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      margin: 0 1.5rem 2rem;
+      max-width: 980px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .method h2 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+      margin-bottom: 0.6rem;
+    }
+
+    .method p { font-size: 0.88rem; color: var(--muted); }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0 1.5rem 1.25rem;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+    }
+
+    .nav a:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+    .container { padding: 0 1.5rem 3.5rem; }
+
+    .product-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 2.25rem;
+      overflow: hidden;
+      scroll-margin-top: 1rem;
+    }
+
+    .product-head {
+      padding: 1.5rem 1.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-head .label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .label.busca { color: #1d4ed8; }
+    .label.cubo { color: var(--orange); }
+    .label.tag { color: #6b1b4d; }
+
+    .product-head h2 { font-size: 1.35rem; font-weight: 700; }
+    .product-head p { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
+
+    .insight { padding: 1.5rem; border-bottom: 1px solid var(--border); }
+    .insight:last-child { border-bottom: none; }
+
+    .insight-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .rank {
+      flex-shrink: 0;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .rank.r1 { background: var(--gold-bg); color: var(--gold); border: 2px solid #fde68a; }
+    .rank.r2 { background: var(--silver-bg); color: var(--silver); border: 2px solid #cbd5e1; }
+    .rank.r3 { background: var(--bronze-bg); color: var(--bronze); border: 2px solid #d6d3d1; }
+
+    .insight-title-wrap { flex: 1; min-width: 200px; }
+
+    .insight-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .relevance {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin-top: 0.35rem;
+    }
+
+    .relevance.high { background: #dcfce7; color: #166534; }
+    .relevance.med { background: #dbeafe; color: #1e40af; }
+    .relevance.strategic { background: #f3e8ff; color: #6b21a8; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+
+    .cell {
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .cell h4 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+
+    .cell.problem { background: #fef2f2; border: 1px solid #fecaca; }
+    .cell.problem h4 { color: #991b1b; }
+    .cell.problem p { color: #7f1d1d; }
+
+    .cell.value { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .cell.value h4 { color: #166534; }
+    .cell.value p { color: #14532d; }
+
+    .cell.why { background: var(--cream); border: 1px solid var(--border); grid-column: 1 / -1; }
+    .cell.why h4 { color: var(--navy-soft); }
+    .cell.why p { color: var(--muted); }
+
+    .cell.limit { background: #fffbeb; border: 1px solid #fde68a; grid-column: 1 / -1; }
+    .cell.limit h4 { color: var(--gold); }
+    .cell.limit p { color: #78350f; font-size: 0.85rem; }
+
+    .hook {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .hook em { color: #ffb899; font-style: normal; font-weight: 600; }
+
+    .compare {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .compare h2 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+
+    .compare-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th { text-align: left; padding: 0.65rem 0.85rem; background: var(--cream); font-weight: 600; border-bottom: 2px solid var(--border); }
+    td { padding: 0.75rem 0.85rem; border-bottom: 1px solid var(--border); color: var(--muted); vertical-align: top; }
+    td strong { color: var(--navy); }
+    tr:last-child td { border-bottom: none; }
+
+    .footer { text-align: center; font-size: 0.78rem; color: var(--muted); padding-bottom: 2rem; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="badge">PH3A · Mídia externa</span>
+      <h1>Como a PH3A pode ajudar empresas de painel e mídia externa</h1>
+      <p>
+        Três ideias por produto — da mais para a menos relevante — para empresas como
+        Eletromídia (painéis em rua, aeroporto, elevador, ponto de ônibus).
+        Texto pensado para quem vende ou apresenta, não só para quem é de tecnologia.
+      </p>
+    </div>
+  </header>
+
+  <div class="glossary">
+    <h2>Antes de começar</h2>
+    <p>
+      <strong>Mídia externa / OOH</strong> = anúncios fora de casa: painéis, totens, telas de elevador.<br />
+      <strong>Operadora</strong> = a empresa dona dos painéis (ex.: Eletromídia).<br />
+      <strong>Regra importante:</strong> nenhum produto PH3A identifica quem está passando na rua naquele instante.
+      O valor está em entender <strong>quem mora e circula na região</strong> do painel — e usar isso para vender melhor.
+    </p>
+  </div>
+
+  <div class="method">
+    <h2>Como ordenamos as ideias</h2>
+    <p>
+      Priorizamos o que gera receita mais rápido, resolve um problema real do setor,
+      combina de verdade com o produto PH3A e dá para explicar numa reunião sem embromação.
+      Ideias genéricas ou difíceis de provar ficaram de fora.
+    </p>
+  </div>
+
+  <nav class="nav">
+    <a href="#busca">DataBusca</a>
+    <a href="#cubo">DataCubo</a>
+    <a href="#tag">DataTag</a>
+    <a href="#resumo">Resumo</a>
+  </nav>
+
+  <main class="container">
+
+    <!-- DATABUSCA -->
+    <section class="product-block" id="busca">
+      <div class="product-head">
+        <div class="label busca">DataBusca</div>
+        <h2>Buscar, localizar e enriquecer dados de pessoas e empresas</h2>
+        <p>Na prática para a operadora: ajuda o time comercial a achar clientes e provar argumentos — não opera o painel.</p>
+      </div>
+
+      <article class="insight">
+        <div class="insight-header">
+          <div class="rank r1">1</div>
+          <div class="insight-title-wrap">
+            <div class="insight-title">Achar quem anunciar perto de cada grupo de painéis</div>
+            <span class="relevance high">Mais relevante · vende painel vazio</span>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="cell problem">
+            <h4>O problema</h4>
+            <p>
+              A operadora tem milhares de painéis espalhados por bairros diferentes, mas o vendedor
+              aborda todo mundo igual. Sobram telas vazias em regiões onde existem lojas, clínicas
+              ou concessionárias — só que ninguém sabe <em>quem</em> ligar nem o que falar.
+            </p>
+          </div>
+          <div class="cell value">
+            <h4>O que o DataBusca faz</h4>
+            <p>
+              Por região do inventário: lista empresas do ramo certo (varejo, saúde, automóveis…),
+              traz porte, endereço e quem decide compra de mídia, com telefone e e-mail atualizados.
+              O vendedor chega na reunião já sabendo quais marcas existem ali e quem assina o contrato.
+            </p>
+          </div>
+          <div class="cell why">
+            <h4>Por que é a ideia #1</h4>
+            <p>
+              Impacto direto: <strong>ocupar painel parado</strong> — o que a operadora sente todo mês
+              no faturamento. Não precisa mexer no equipamento nem mudar nada no cliente.
+              É o que o DataBusca já faz bem: achar e enriquecer cadastros. A concorrência usa
+              planilha velha; aqui os contatos são atualizados.
+            </p>
+          </div>
+          <div class="cell limit">
+            <h4>O que não dá para prometer</h4>
+            <p>
+              Não fecha venda sozinho — entrega lista e contexto para o comercial.
+              A operadora precisa saber em qual bairro/CEP fica cada painel (informação que ela já tem).
+            </p>
+          </div>
+        </div>
+        <div class="hook">
+          <em>Frase de venda:</em> "Painel vazio tem marca certa ao redor — o DataBusca acha quem são e quem decide."
+        </div>
+      </article>
+
+      <article class="insight">
+        <div class="insight-header">
+          <div class="rank r2">2</div>
+          <div class="insight-title-wrap">
+            <div class="insight-title">Provar que o painel faz sentido quando o cliente vai renovar</div>
+            <span class="relevance med">Muito útil · evita perder cliente</span>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="cell problem">
+            <h4>O problema</h4>
+            <p>
+              Na hora de renovar, o varejista pergunta: "Por que continuar nesses painéis?".
+              A operadora fala de fluxo de pessoas e impressões — mas o cliente quer saber se
+              aquele anúncio chega perto de <strong>quem realmente compra</strong> nele.
+            </p>
+          </div>
+          <div class="cell value">
+            <h4>O que o DataBusca faz</h4>
+            <p>
+              O cliente manda lista de lojas e uma amostra de compradores (sem expor dados sensíveis).
+              O DataBusca completa com renda, perfil e região e compara com os bairros dos painéis.
+              Relatório simples: "A maioria dos seus compradores tem perfil X; os painéis Y ficam
+              em bairros compatíveis com esse perfil."
+            </p>
+          </div>
+          <div class="cell why">
+            <h4>Por que é a ideia #2</h4>
+            <p>
+              Ataca o maior medo comercial: <strong>perder o anunciante</strong> na renovação.
+              Diferente de planejar campanha nova — aqui o foco é <em>manter</em> quem já paga.
+              Funciona muito bem para farmácia, supermercado e banco, que renovam todo ano.
+            </p>
+          </div>
+          <div class="cell limit">
+            <h4>O que não dá para prometer</h4>
+            <p>
+              Não prova que "o painel gerou venda". Prova que a <strong>região do painel combina
+              com o perfil de quem compra</strong> — isso já ajuda muito na conversa, sem mentir.
+            </p>
+          </div>
+        </div>
+        <div class="hook">
+          <em>Frase de venda:</em> "Renove com dado, não com achismo — mostre que seus painéis ficam onde seu cliente mora e compra."
+        </div>
+      </article>
+
+      <article class="insight">
+        <div class="insight-header">
+          <div class="rank r3">3</div>
+          <div class="insight-title-wrap">
+            <div class="insight-title">Dados sobre o bairro para vender espaço em painel digital de forma automática</div>
+            <span class="relevance strategic">Estratégico · médio prazo</span>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="cell problem">
+            <h4>O problema</h4>
+            <p>
+              Painéis digitais cada vez mais são vendidos por plataforma (como anúncio online).
+              Para precificar bem, falta saber além de "quantos passam": <strong>quem mora ali</strong>
+              — renda, idade, o que consome. No Brasil isso ainda é fraco.
+            </p>
+          </div>
+          <div class="cell value">
+            <h4>O que o DataBusca faz</h4>
+            <p>
+              Entrega resumo por CEP ou bairro: faixa de renda, perfil de idade, interesses de consumo —
+              sempre em grupo, sem expor pessoa por pessoa. A operadora ou parceiro de tecnologia
+              usa isso para montar pacotes de painel premium e precificar melhor.
+            </p>
+          </div>
+          <div class="cell why">
+            <h4>Por que é a ideia #3</h4>
+            <p>
+              Forte no longo prazo e diferenciado, mas exige a operadora já vender digitalmente,
+              integrar sistemas e cuidar da LGPD. O retorno é alto, porém demora mais que
+              "achar cliente para painel vazio".
+            </p>
+          </div>
+          <div class="cell limit">
+            <h4>O que não dá para prometer</h4>
+            <p>
+              A PH3A entrega os dados; quem vende o espaço integra na plataforma.
+              Não substitui contagem de fluxo — <strong>complementa</strong> com perfil da região.
+            </p>
+          </div>
+        </div>
+        <div class="hook">
+          <em>Frase de venda:</em> "Fluxo diz quantos passam — o DataBusca diz quem mora ali e o que gostam de comprar."
+        </div>
+      </article>
+    </section>
+
+    <!-- DATACUBO -->
+    <section class="product-block" id="cubo">
+      <div class="product-head">
+        <div class="label cubo">DataCuboBI</div>
+        <h2>Mapa e gráficos para entender mercado por região</h2>
+        <p>Na prática para a operadora: descobrir quanto cobrar e onde falta anunciante — vendendo inteligência, não só metro quadrado.</p>
+      </div>
+
+      <article class="insight">
+        <div class="insight-header">
+          <div class="rank r1">1</div>
+          <div class="insight-title-wrap">
+            <div class="insight-title">Cobrar preço justo: painel caro onde o público vale mais</div>
+            <span class="relevance high">Mais relevante · aumenta margem</span>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="cell problem">
+            <h4>O problema</h4>
+            <p>
+              Dois painéis com movimento parecido podem valer muito diferente: um fica num corredor
+              de gente com mais renda, outro numa área com menos poder de compra. Muitas operadoras
+              cobram "no feeling" — e deixam dinheiro na mesa ou vendem barato demais.
+            </p>
+          </div>
+          <div class="cell value">
+            <h4>O que o DataCubo faz</h4>
+            <p>
+              No mapa, desenha a área ao redor de cada painel e mostra renda, idade, classe social
+              e interesses (vinho, carro, saúde…). Gera um "nota de qualidade" da região — base
+              objetiva para cobrar mais, dar desconto ou montar pacote premium.
+            </p>
+          </div>
+          <div class="cell why">
+            <h4>Por que é a ideia #1</h4>
+            <p>
+              Dinheiro rápido: reclassificar alguns painéis e cobrar um pouco mais já paga a ferramenta.
+              Usa o que o Cubo faz de melhor — mapa e filtros visuais.
+              A operadora usa por conta própria; não depende do anunciante mandar planilha.
+            </p>
+          </div>
+          <div class="cell limit">
+            <h4>O que não dá para prometer</h4>
+            <p>
+              Mostra quem <strong>mora e trabalha</strong> na região, não quem passa naquele segundo.
+              Deve ser usado junto com dados de fluxo que a operadora já tem.
+            </p>
+          </div>
+        </div>
+        <div class="hook">
+          <em>Frase de venda:</em> "Mesmo movimento, valor diferente — o DataCubo mostra qual painel merece preço premium."
+        </div>
+      </article>
+
+      <article class="insight">
+        <div class="insight-header">
+          <div class="rank r2">2</div>
+          <div class="insight-title-wrap">
+            <div class="insight-title">Mapa de oportunidades: regiões sem anunciante do ramo certo</div>
+            <span class="relevance med">Muito útil · vendas proativas</span>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="cell problem">
+            <h4>O problema</h4>
+            <p>
+              A operadora quase só vende quando o cliente procura. Ninguém olha o mapa e pensa:
+              "Aqui tem muita gente interessada em carro, mas nenhuma montadora nos painéis" —
+              ou seja, perde chance de ir atrás do cliente.
+            </p>
+          </div>
+          <div class="cell value">
+            <h4>O que o DataCubo faz</h4>
+            <p>
+              Cruza no mapa: tipo de empresa na região + perfil das pessoas que moram ali.
+              Destaca zonas onde o perfil combina com um setor (luxo, auto, saúde…), mas quase
+              ninguém anuncia. Sai uma lista: região X → abordar marcas de Y.
+            </p>
+          </div>
+          <div class="cell why">
+            <h4>Por que é a ideia #2</h4>
+            <p>
+              Vira um <strong>radar de venda nova</strong>, não só ferramenta de gráfico.
+              Combina bem com o DataBusca: o Cubo acha a oportunidade, o Busca acha o telefone do decisor.
+            </p>
+          </div>
+          <div class="cell limit">
+            <h4>O que não dá para prometer</h4>
+            <p>
+              Mostra onde vale tentar — não garante que vão fechar.
+              Banco e plano de saúde demoram para decidir; é direção, não previsão.
+            </p>
+          </div>
+        </div>
+        <div class="hook">
+          <em>Frase de venda:</em> "Pare de só esperar ligação — o DataCubo mostra onde falta anunciante de luxo, carro ou saúde no seu mapa."
+        </div>
+      </article>
+
+      <article class="insight">
+        <div class="insight-header">
+          <div class="rank r3">3</div>
+          <div class="insight-title-wrap">
+            <div class="insight-title">Evitar repetir o mesmo público em vários grupos de painéis</div>
+            <span class="relevance med">Útil para agência · menos desperdício</span>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="cell problem">
+            <h4>O problema</h4>
+            <p>
+              A agência monta plano com painéis em vários bairros e tem medo de pagar duas vezes
+              pelo mesmo público. Se a operadora empurra região repetida, a agência perde confiança
+              e leva verba para outro lugar.
+            </p>
+          </div>
+          <div class="cell value">
+            <h4>O que o DataCubo faz</h4>
+            <p>
+              Marca no mapa cada grupo de painéis e compara o perfil de quem mora em cada área.
+              Mostra: "Esses dois grupos são parecidos em 40% — talvez troque um deles por outra região."
+              Ajuda a montar plano enxuto e honesto.
+            </p>
+          </div>
+          <div class="cell why">
+            <h4>Por que é a ideia #3</h4>
+            <p>
+              Forte para <strong>agência</strong> (principal cliente da operadora).
+              Posiciona a operadora como consultora, não só vendedora de espaço.
+              Menos impacto imediato no caixa que "cobrar preço certo", mas ajuda a fidelizar agência.
+            </p>
+          </div>
+          <div class="cell limit">
+            <h4>O que não dá para prometer</h4>
+            <p>
+              Compara perfil de quem <strong>mora</strong> na região — não conta quantas vees
+              a mesma pessoa viu o painel. É ferramenta de planejamento, não medição exata de campanha.
+            </p>
+          </div>
+        </div>
+        <div class="hook">
+          <em>Frase de venda:</em> "Agência confia em quem corta desperdício — o DataCubo mostra onde o plano repete o mesmo público."
+        </div>
+      </article>
+    </section>
+
+    <!-- DATATAG -->
+    <section class="product-block" id="tag">
+      <div class="product-head">
+        <div class="label tag">DataTag</div>
+        <h2>Personas, site, pontuação de lead e jornada de venda digital</h2>
+        <p>Na prática para a operadora: nova forma de ganhar dinheiro com agência + provar se a campanha externa funcionou no site do cliente.</p>
+      </div>
+
+      <article class="insight">
+        <div class="insight-header">
+          <div class="rank r1">1</div>
+          <div class="insight-title-wrap">
+            <div class="insight-title">Operadora vira parceira que revende inteligência para agências</div>
+            <span class="relevance high">Mais relevante · receita mensal nova</span>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="cell problem">
+            <h4>O problema</h4>
+            <p>
+              A operadora só ganha vendendo espaço físico — limite de painéis, muito investimento
+              em equipamento. As agências (seu cliente principal) precisam de dados para planejar
+              mídia externa + internet, mas compram ferramenta separada. A operadora fica de fora
+              desse dinheiro.
+            </p>
+          </div>
+          <div class="cell value">
+            <h4>O que o DataTag faz</h4>
+            <p>
+              A operadora oferece o DataTag para agências — com marca PH3A ou conjunta.
+              A agência define perfil ideal de cliente, monta público, exporta para Google/Meta
+              e combina com painel. A operadora ganha <strong>assinatura mensal</strong> além do aluguel do painel
+              e fica mais difícil a agência ir embora.
+            </p>
+          </div>
+          <div class="cell why">
+            <h4>Por que é a ideia #1</h4>
+            <p>
+              Muda o jogo: de "locadora de painel" para <strong>parceira de inteligência</strong>.
+              A operadora já conhece a agência; o DataTag é o produto PH3A mais completo para esse público.
+              A operadora passa a ser parceira distribuidora de inteligência — não só de espaço físico.
+            </p>
+          </div>
+          <div class="cell limit">
+            <h4>O que não dá para prometer</h4>
+            <p>
+              Precisa treinar time comercial para vender software, não só mídia.
+              A ideia é ajudar a agência — não competir com ela.
+            </p>
+          </div>
+        </div>
+        <div class="hook">
+          <em>Frase de venda:</em> "Ganhe mais que aluguel de painel — vire a plataforma de dados que a agência usa todo mês."
+        </div>
+      </article>
+
+      <article class="insight">
+        <div class="insight-header">
+          <div class="rank r2">2</div>
+          <div class="insight-title-wrap">
+            <div class="insight-title">Mostrar se, durante a campanha no painel, o site recebeu gente melhor</div>
+            <span class="relevance med">Muito útil · responde "funcionou?"</span>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="cell problem">
+            <h4>O problema</h4>
+            <p>
+              O marketing pergunta: "Gastamos no painel — e daí?". Número de impressão não convence
+              diretoria. Verba vai para anúncio online porque dá para medir — mesmo quando
+              o painel na rua funcionou.
+            </p>
+          </div>
+          <div class="cell value">
+            <h4>O que o DataTag faz</h4>
+            <p>
+              Coloca a tag no site da marca. Enquanto a campanha está no ar, compara com o período
+              anterior: chegou mais visitante? São do perfil certo? Têm renda e crédito compatíveis?
+              Relatório: "Durante o painel, subiu 35% o tráfego qualificado no site."
+            </p>
+          </div>
+          <div class="cell why">
+            <h4>Por que é a ideia #2</h4>
+            <p>
+              Quebra a objeção número 1 da mídia externa: <strong>"como provo resultado?"</strong>
+              Não é prova científica de que o painel causou a venda — mas é evidência clara
+              que a diretoria entende melhor que "milhões de impressões".
+              Funciona para marcas grandes que têm site movimentado.
+            </p>
+          </div>
+          <div class="cell limit">
+            <h4>O que não dá para prometer</h4>
+            <p>
+              Coincidência não é causa. Nunca dizer "o painel gerou X vendas".
+              Falar: "Enquanto o painel estava no ar, o site recebeu mais visitantes do perfil certo."
+            </p>
+          </div>
+        </div>
+        <div class="hook">
+          <em>Frase de venda:</em> "Impressão não convence diretoria — o DataTag mostra se, durante o painel, o site atraiu mais gente certa."
+        </div>
+      </article>
+
+      <article class="insight">
+        <div class="insight-header">
+          <div class="rank r3">3</div>
+          <div class="insight-title-wrap">
+            <div class="insight-title">Qual mensagem passar em cada bairro nos painéis digitais</div>
+            <span class="relevance strategic">Estratégico · painel digital avançado</span>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="cell problem">
+            <h4>O problema</h4>
+            <p>
+              Painel digital pode trocar vídeo — mas quase todo mundo passa a mesma propaganda
+              em bairros muito diferentes. O anunciante perde chance; a operadora não oferece
+              serviço a mais.
+            </p>
+          </div>
+          <div class="cell value">
+            <h4>O que o DataTag faz</h4>
+            <p>
+              Cria até 10 "personas" (perfis tipo de cliente ideal) com base nos compradores
+              da marca ou no mapa do DataCubo. Para cada grupo de painéis, indica qual perfil
+              predomina na região e qual mensagem ou peça de anúncio faz mais sentido rodar ali.
+            </p>
+          </div>
+          <div class="cell why">
+            <h4>Por que é a ideia #3</h4>
+            <p>
+              Liga dado à ação no painel — diferencial real. Mas exige sistema do painel digital,
+              cliente maduro e time criativo. Funciona bem em aeroporto e elevador; no curto prazo
+              é mais nicho que revenda para agência ou prova no site.
+            </p>
+          </div>
+          <div class="cell limit">
+            <h4>O que não dá para prometer</h4>
+            <p>
+              O DataTag não controla o painel — entrega o briefing ("o que passar onde").
+              Quem troca o vídeo é o sistema da operadora ou do cliente.
+            </p>
+          </div>
+        </div>
+        <div class="hook">
+          <em>Frase de venda:</em> "Painel digital com o mesmo vídeo em todo lugar é outdoor velho — Personas diz qual mensagem usar em cada bairro."
+        </div>
+      </article>
+    </section>
+
+    <!-- RESUMO -->
+    <section class="compare" id="resumo">
+      <h2>Resumo — a melhor ideia de cada produto</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Ideia principal</th>
+            <th>O que melhora</th>
+            <th>Quem paga</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>DataBusca</strong></td>
+            <td>Achar quem anunciar perto de cada painel</td>
+            <td>Painéis vazios ocupados / mais vendas</td>
+            <td>Operadora (comercial) ou incluído na proposta ao cliente</td>
+          </tr>
+          <tr>
+            <td><strong>DataCubo</strong></td>
+            <td>Cobrar preço certo por região</td>
+            <td>Preço do espaço / margem por painel</td>
+            <td>Operadora (precificação e planejamento)</td>
+          </tr>
+          <tr>
+            <td><strong>DataTag</strong></td>
+            <td>Revender inteligência para agências</td>
+            <td>Receita mensal + agência fidelizada</td>
+            <td>Agência (via operadora) e marca anunciante</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="compare-note">
+        <strong>Como os três se complementam:</strong>
+        o DataCubo mostra <em>onde</em> vale e <em>quanto cobrar</em> →
+        o DataBusca acha <em>quem</em> vender e ajuda a <em>renovar</em> contrato →
+        o DataTag ganha dinheiro com agência e <em>mede</em> se a campanha ajudou no site.
+        São três papéis diferentes — não a mesma história repetida três vezes.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    PH3A · Inteligência de Dados · Mídia externa
+  </footer>
+
+</body>
+</html>
